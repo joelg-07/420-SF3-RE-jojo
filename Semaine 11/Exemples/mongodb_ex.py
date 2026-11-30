@@ -103,6 +103,8 @@ class MongoTestClient:
         resultat = self.collection.delete_many(query_object)
         self.append_texte("Nb suppressions: " + str(resultat.deleted_count))
 
+    # STATIC CAR N'UTILISE PAS VARIABLE D'INSTANCE
+
     @staticmethod
     def charger_configs():
         # Charger les configurations de connexion à la BD
