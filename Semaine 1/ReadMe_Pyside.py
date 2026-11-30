@@ -1,4 +1,5 @@
-from PySide6.QtWidgets import QMainWindow, QApplication, QPushButton, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QMainWindow,
+                               QApplication, QPushButton, QLabel, QVBoxLayout, QWidget)
 
 
 class Equation(QMainWindow):

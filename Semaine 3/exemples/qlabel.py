@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QApplication, QFrame, QLabel, QMainWindow, QWidget, QVBoxLayout
-from PySide6.QtGui import QPixmap, QFont
+from PySide6.QtGui import QPixmap, QFont, QA
 
 
 class FenetrePrincipale(QMainWindow):
