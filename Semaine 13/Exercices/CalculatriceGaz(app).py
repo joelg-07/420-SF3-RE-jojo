@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QMainWindow, QApplication, QToolBar, QLabel, QStatusBar, QPushButton, QMenuBar, QMenu, \
     QWidget, QVBoxLayout, QGridLayout, QDialog, QRadioButton, QButtonGroup, QLineEdit, QGroupBox
 from PySide6.QtGui import QAction, QPixmap, QIcon, QMovie
-
+import Calculatrice des gaz parfait
 
 class CalculatriceGaz(QMainWindow):
     def __init__(self):
@@ -10,7 +10,6 @@ class CalculatriceGaz(QMainWindow):
         self.setWindowTitle("Calculatrice des gaz parfaits")
         self.disposition = QGridLayout()
         self.fenetre = QWidget()
-
 
         self.bouton_pression = QRadioButton("Pression")
         self.bouton_volume = QRadioButton("Volume")
@@ -26,12 +25,17 @@ class CalculatriceGaz(QMainWindow):
         disposition_options_2.addWidget(self.bouton_temperature)
         self.groupe_options_2.setLayout(disposition_options_2)
 
-        # self.groupe_boutons = QButtonGroup()
-        # self.disposition_gr_bouton = QVBoxLayout()
-        # self.disposition_gr_bouton.addWidget(self.bouton_pression)
-        # self.disposition_gr_bouton.addWidget(self.bouton_temperature)
-        # self.disposition_gr_bouton.addWidget(self.bouton_mole)
-        # self.disposition_gr_bouton.addWidget(self.bouton_mole)
+        self.groupe_boutons = QButtonGroup()
+        self.disposition_gr_bouton = QVBoxLayout()
+        self.groupe_boutons.addButton(self.bouton_pression, 0)
+        self.groupe_boutons.addButton(self.bouton_temperature, 1)
+        self.groupe_boutons.addButton(self.bouton_mole, 2)
+        self.groupe_boutons.addButton(self.bouton_volume, 3)
+        self.bouton_choisi = self.groupe_boutons.checkedId()
+        self.groupe_boutons.idClicked.connect(self.bouton_selectionner(self.bouton_choisi))
+
+        self.bouton_calculer = QPushButton("CALCUlER")
+        self.bouton_calculer.clicked.connect(self.calculer_formule(self.bouton_choisi))
 
         self.texte_pression = QLineEdit()
         self.texte_volume = QLineEdit()
@@ -58,14 +62,41 @@ class CalculatriceGaz(QMainWindow):
         self.fenetre.setLayout(self.disposition)
         self.setCentralWidget(self.fenetre)
 
-if __name__ =="__main__" :
+    def bouton_selectionner(self, id_bouton_choisi):
+        if id_bouton_choisi == 0:
+            self.texte_pression.setEnabled(False)
+            self.texte_pression.clear()
+            self.texte_temperature.setEnabled(True)
+            self.texte_mole.setEnabled(True)
+            self.texte_volume.setEnabled(True)
+        elif id_bouton_choisi == 1:
+            self.texte_pression.setEnabled(True)
+            self.texte_temperature.setEnabled(False)
+            self.texte_temperature.clear()
+            self.texte_mole.setEnabled(True)
+            self.texte_volume.setEnabled(True)
+        elif id_bouton_choisi == 2:
+            self.texte_pression.setEnabled(True)
+            self.texte_temperature.setEnabled(True)
+            self.texte_mole.setEnabled(False)
+            self.texte_mole.clear()
+            self.texte_volume.setEnabled(True)
+        elif id_bouton_choisi == 3:
+            self.texte_pression.setEnabled(True)
+            self.texte_temperature.setEnabled(True)
+            self.texte_mole.setEnabled(True)
+            self.texte_volume.setEnabled(False)
+            self.texte_volume.clear()
+
+    def calculer_formule(self, id_bouton_choisi):
+        if id_bouton_choisi == 0:
+            resultat = float(self.texte_mole)*
+
+
+
+
+if __name__ == "__main__":
     app = QApplication()
     cacl = CalculatriceGaz()
     cacl.show()
     app.exec()
-
-
-
-
-
-
