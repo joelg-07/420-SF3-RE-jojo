@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QMainWindow, QApplication, QToolBar, QLabel, QStatusBar, QPushButton, QMenuBar, QMenu, \
     QWidget, QVBoxLayout, QGridLayout, QDialog, QRadioButton, QButtonGroup, QLineEdit, QGroupBox
 from PySide6.QtGui import QAction, QPixmap, QIcon, QMovie
-import Calculatrice des gaz parfait
+#import Calculatrice des gaz parfait
 
 class CalculatriceGaz(QMainWindow):
     def __init__(self):
